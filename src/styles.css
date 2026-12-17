@@ -2,81 +2,16 @@
   background: #e2e2ec;
   color: #222;
   font-family: system-ui, sans-serif;
-  --page-padding: clamp(8px, 2vmin, 20px);
 }
 
-@media (max-width: 767px), (hover: none) and (pointer: coarse) {
-  :root {
-    --page-padding: 0px;
-  }
-}
-
-html,
 body {
   margin: 0;
-  overflow: hidden;
 }
 
-.viewer,
-.document-preview,
 .message {
   height: 100vh;
   height: 100dvh;
-}
-
-.viewer {
-  display: grid;
-  grid-template-rows: minmax(0, 1fr) auto;
-}
-
-.page {
-  position: relative;
-  padding: var(--page-padding);
-}
-
-.page canvas {
-  position: absolute;
-  inset: 0;
-  margin: auto;
-}
-
-.document-preview {
-  box-sizing: border-box;
-  display: grid;
-  place-items: center;
-  padding: var(--page-padding);
-}
-
-.document-preview img {
-  display: block;
-  width: min(100%, calc((100vh - 2 * var(--page-padding)) * var(--document-ratio)));
-  width: min(100%, calc((100dvh - 2 * var(--page-padding)) * var(--document-ratio)));
-  height: auto;
-}
-
-.page-message,
-.message {
   display: grid;
   place-items: center;
   text-align: center;
-}
-
-.page-message {
-  position: absolute;
-  inset: 0;
-  margin: 0;
-}
-
-.pagination {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 0.5rem 1rem;
-  padding: 0.5rem;
-}
-
-.pagination button {
-  padding: 0.35rem 0.65rem;
-  font: inherit;
 }

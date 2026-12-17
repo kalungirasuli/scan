@@ -1,22 +1,25 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "cleanUrls": true,
   "trailingSlash": false,
   "headers": [
     {
-      "source": "/document-pages/:file",
+      "source": "/online/verify_level_certificate/verify_certificate_level/142/1/:level(1|2)/38938",
       "headers": [
         {
-          "key": "Cache-Control",
-          "value": "public, max-age=31536000, immutable"
+          "key": "Content-Disposition",
+          "value": "inline; filename=\"level-:level-certificate.pdf\""
         }
       ]
     }
   ],
   "rewrites": [
     {
+      "source": "/online/verify_level_certificate/verify_certificate_level/142/1/:level(1|2)/38938",
+      "destination": "/certificates/level-:level-certificate.pdf"
+    },
+    {
       "source": "/(.*)",
-      "destination": "/"
+      "destination": "/index.html"
     }
   ]
 }
