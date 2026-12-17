@@ -1,9 +1,11 @@
+const certificatePath = '/online/verify_level_certificate/verify_certificate_level/142/1'
+
 export const documents = new Map([
-  ['/34379/1', {
+  [`${certificatePath}/1/38938`, {
     url: new URL('../1 lev pic-2.pdf', import.meta.url).href,
     title: 'Level 1 certificate',
   }],
-  ['/34379/2', {
+  [`${certificatePath}/2/38938`, {
     url: new URL('../level 2 e3 c2.pdf', import.meta.url).href,
     title: 'Level 2 certificate',
   }],

@@ -54,7 +54,12 @@ await copyFile(new URL('../vercel.json', import.meta.url), new URL('vercel.json'
 function renderPage(title, ratio, variants) {
   const defaultImage = variants[1]
   const srcSet = variants.map(({ src, width }) => `${src} ${width}w`).join(', ')
-  const sizes = `min(96vw, ${ratio * 96}vh)`
+  const mobileSize = `min(100vw, ${ratio * 100}vh)`
+  const sizes = [
+    `(max-width: 767px) ${mobileSize}`,
+    `(hover: none) and (pointer: coarse) ${mobileSize}`,
+    `min(96vw, ${ratio * 96}vh)`,
+  ].join(', ')
 
   return '<!doctype html>' + renderToStaticMarkup(
     h('html', { lang: 'en' },
